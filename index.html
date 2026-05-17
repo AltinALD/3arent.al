@@ -1,0 +1,1675 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="JOY RENT A CAR - Premium luxury car rental at Skopje International Airport, North Macedonia.">
+  <title>JOY RENT A CAR | Premium Airport Car Rental - Skopje</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+/* ============================================
+   JOY RENT A CAR - Premium Stylesheet
+   ============================================ */
+
+/* --- CSS Variables (Dark / Light) --- */
+:root {
+  --bg-primary: #050505;
+  --bg-secondary: #0c0c0f;
+  --bg-card: rgba(255, 255, 255, 0.04);
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.65);
+  --text-muted: rgba(255, 255, 255, 0.45);
+  --gold: #d4af37;
+  --gold-light: #f0d78c;
+  --purple: #8b5cf6;
+  --purple-dark: #6d28d9;
+  --accent-gradient: linear-gradient(135deg, var(--gold) 0%, var(--purple) 100%);
+  --glow-gold: 0 0 40px rgba(212, 175, 55, 0.35);
+  --glow-purple: 0 0 60px rgba(139, 92, 246, 0.25);
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Outfit', system-ui, sans-serif;
+  --nav-height: 80px;
+  --container: min(1200px, 92vw);
+}
+
+[data-theme="light"] {
+  --bg-primary: #f8f7f4;
+  --bg-secondary: #ffffff;
+  --bg-card: rgba(0, 0, 0, 0.03);
+  --text-primary: #0a0a0a;
+  --text-secondary: rgba(0, 0, 0, 0.7);
+  --text-muted: rgba(0, 0, 0, 0.5);
+  --glass-bg: rgba(255, 255, 255, 0.75);
+  --glass-border: rgba(0, 0, 0, 0.08);
+}
+
+/* --- Reset & Base --- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--nav-height); }
+body {
+  font-family: var(--font-body);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; transition: color var(--transition); }
+ul { list-style: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+.container { width: var(--container); margin-inline: auto; }
+
+/* --- Page Loader --- */
+.page-loader {
+  position: fixed; inset: 0; z-index: 9999;
+  background: var(--bg-primary);
+  display: flex; align-items: center; justify-content: center;
+  transition: opacity 0.6s, visibility 0.6s;
+}
+.page-loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+.loader-inner { text-align: center; }
+.loader-logo {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 600;
+  background: var(--accent-gradient);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 1.5rem;
+  animation: pulse 1.5s ease infinite;
+}
+.loader-bar {
+  width: 200px; height: 3px;
+  background: var(--glass-border);
+  border-radius: 99px; overflow: hidden;
+}
+.loader-progress {
+  height: 100%; width: 0;
+  background: var(--accent-gradient);
+  animation: loadBar 1.8s ease forwards;
+}
+
+/* --- Typography --- */
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 600; line-height: 1.15; }
+.section-header { text-align: center; max-width: 600px; margin: 0 auto 3rem; }
+.section-header h2 { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 0.75rem; }
+.section-header p { color: var(--text-secondary); }
+.section-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  background: var(--accent-gradient);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 0.75rem;
+}
+.section-tag-link {
+  text-decoration: none;
+  transition: opacity var(--transition);
+}
+.section-tag-link:hover { opacity: 0.85; }
+
+/* --- Buttons --- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  padding: 0.9rem 1.75rem;
+  border-radius: 99px;
+  font-weight: 600; font-size: 0.9rem;
+  border: none; cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+}
+.btn-primary {
+  background: var(--accent-gradient);
+  color: #000;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: var(--glow-gold); }
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+}
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+.btn-glow { box-shadow: 0 4px 24px rgba(212, 175, 55, 0.25); }
+.btn-sm { padding: 0.6rem 1.25rem; font-size: 0.8rem; }
+.btn-full { width: 100%; }
+
+/* --- Glass Card --- */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+}
+.glass-inner {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+/* --- Navbar --- */
+.navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  height: var(--nav-height);
+  transition: background var(--transition), box-shadow var(--transition);
+}
+.navbar.scrolled {
+  background: rgba(5, 5, 5, 0.85);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+}
+[data-theme="light"] .navbar.scrolled { background: rgba(248, 247, 244, 0.9); }
+.nav-container {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 100%; width: var(--container); margin-inline: auto;
+}
+.logo { display: flex; flex-direction: column; line-height: 1.1; }
+.logo-joy {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  background: var(--accent-gradient);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.logo-sub { font-size: 0.55rem; letter-spacing: 0.35em; color: var(--text-muted); }
+.nav-links { display: flex; gap: 2rem; }
+.nav-links a {
+  font-size: 0.85rem; font-weight: 500;
+  color: var(--text-secondary);
+  position: relative;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -4px; left: 0;
+  width: 0; height: 2px;
+  background: var(--accent-gradient);
+  transition: width var(--transition);
+}
+.nav-links a:hover { color: var(--text-primary); }
+.nav-links a:hover::after { width: 100%; }
+.nav-actions { display: flex; align-items: center; gap: 1rem; }
+.theme-toggle {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: border-color var(--transition), transform var(--transition);
+}
+.theme-toggle:hover { border-color: var(--gold); transform: rotate(15deg); }
+.hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  background: none; border: none; cursor: pointer; padding: 4px;
+}
+.hamburger span {
+  width: 24px; height: 2px;
+  background: var(--text-primary);
+  transition: var(--transition);
+}
+
+/* --- Hero --- */
+.hero {
+  position: relative; min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  padding: calc(var(--nav-height) + 2rem) 0 4rem;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background: url('https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=1920&q=80') center/cover no-repeat;
+  transform: scale(1.05);
+  animation: heroZoom 20s ease infinite alternate;
+}
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg,
+    rgba(5,5,5,0.7) 0%,
+    rgba(5,5,5,0.85) 50%,
+    var(--bg-primary) 100%);
+}
+.hero-glow {
+  position: absolute; border-radius: 50%; filter: blur(100px); pointer-events: none;
+}
+.hero-glow-1 { width: 400px; height: 400px; top: 10%; right: -10%; background: var(--purple); opacity: 0.2; }
+.hero-glow-2 { width: 300px; height: 300px; bottom: 20%; left: -5%; background: var(--gold); opacity: 0.15; }
+.hero-content { position: relative; z-index: 2; text-align: center; }
+.hero-badge {
+  display: inline-block;
+  padding: 0.5rem 1.25rem;
+  border: 1px solid var(--glass-border);
+  border-radius: 99px;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+  background: var(--glass-bg);
+}
+.hero-title {
+  font-size: clamp(3rem, 10vw, 5.5rem);
+  margin-bottom: 1rem;
+  letter-spacing: -0.02em;
+}
+.hero-subtitle {
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  color: var(--text-secondary);
+  max-width: 520px; margin: 0 auto 1rem;
+}
+.hero-contact {
+  font-size: clamp(0.9rem, 2vw, 1.05rem);
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+}
+.hero-contact a {
+  color: var(--gold);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.hero-contact a:hover { color: var(--gold-light); }
+.hero-contact-sep { margin: 0 0.35rem; color: var(--text-muted); }
+.hero-cta { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 4rem; }
+.hero-stats {
+  display: flex; gap: 3rem; justify-content: center; flex-wrap: wrap;
+  padding-top: 2rem;
+  border-top: 1px solid var(--glass-border);
+}
+.stat-item { text-align: center; }
+.stat-number {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  background: var(--accent-gradient);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.stat-suffix { font-size: 1.5rem; color: var(--gold); }
+.stat-label { display: block; font-size: 0.8rem; color: var(--text-muted); margin-top: 0.25rem; }
+.live-counter .stat-number { animation: livePulse 2s ease infinite; }
+.scroll-indicator {
+  position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+  color: var(--text-muted);
+  animation: bounce 2s ease infinite;
+}
+
+/* --- Sections --- */
+.section { padding: 6rem 0; position: relative; }
+.fleet { background: var(--bg-secondary); }
+
+/* --- Filter Bar --- */
+.filter-bar {
+  display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;
+  margin-bottom: 3rem;
+}
+.filter-btn {
+  padding: 0.6rem 1.25rem;
+  border-radius: 99px;
+  border: 1px solid var(--glass-border);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 0.85rem; font-weight: 500;
+  transition: var(--transition);
+}
+.filter-btn:hover, .filter-btn.active {
+  background: var(--accent-gradient);
+  color: #000; border-color: transparent;
+}
+
+/* --- Car Cards --- */
+.cars-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+.car-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+  animation: fadeUp 0.6s ease backwards;
+}
+.car-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(212, 175, 55, 0.3);
+  box-shadow: var(--glow-gold), var(--glow-purple);
+}
+.car-card.unavailable { opacity: 0.65; }
+.car-image-wrap {
+  position: relative; aspect-ratio: 16/10; overflow: hidden;
+}
+.car-image-wrap .car-photo {
+  width: 100%; height: 100%; object-fit: cover;
+  object-position: center;
+  transition: transform 0.6s ease;
+}
+.car-card:hover .car-image-wrap .car-photo { transform: scale(1.05); }
+.car-card-logo {
+  position: absolute;
+  bottom: 0.65rem;
+  left: 0.65rem;
+  height: 30px;
+  width: auto;
+  max-width: 45%;
+  z-index: 2;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.85));
+}
+.car-badge {
+  position: absolute; top: 1rem; right: 1rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 99px;
+  font-size: 0.7rem; font-weight: 600;
+  text-transform: uppercase;
+}
+.car-badge.available { background: rgba(34, 197, 94, 0.2); color: #4ade80; border: 1px solid rgba(34,197,94,0.4); }
+.car-badge.unavailable { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid rgba(239,68,68,0.4); }
+.car-body { padding: 1.25rem; }
+.car-name { font-size: 1.35rem; margin-bottom: 0.75rem; }
+.car-specs {
+  display: flex; flex-wrap: wrap; gap: 0.75rem;
+  margin-bottom: 1rem;
+  font-size: 0.8rem; color: var(--text-muted);
+}
+.car-specs span { display: flex; align-items: center; gap: 0.35rem; }
+.car-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-top: 1rem;
+  border-top: 1px solid var(--glass-border);
+}
+.car-price { font-family: var(--font-display); font-size: 1.5rem; }
+.car-price small { font-size: 0.75rem; color: var(--text-muted); font-family: var(--font-body); }
+.car-card .btn { padding: 0.65rem 1.25rem; font-size: 0.8rem; }
+
+/* --- Booking --- */
+.booking-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 3rem;
+  padding: 2.5rem;
+}
+.booking-info h2 { font-size: 2.25rem; margin-bottom: 0.75rem; }
+.booking-info > p { color: var(--text-secondary); margin-bottom: 1rem; }
+.booking-summary h4 { font-size: 1rem; margin-bottom: 0.75rem; color: var(--gold); }
+.summary-row {
+  display: flex; justify-content: space-between;
+  font-size: 0.85rem; padding: 0.35rem 0;
+  color: var(--text-secondary);
+}
+.summary-total {
+  margin-top: 0.75rem; padding-top: 0.75rem;
+  border-top: 1px solid var(--glass-border);
+  font-weight: 600; color: var(--text-primary);
+  font-size: 1.1rem;
+}
+.summary-empty { font-size: 0.85rem; color: var(--text-muted); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-group { margin-bottom: 1rem; }
+.form-group label {
+  display: block; font-size: 0.8rem; font-weight: 500;
+  margin-bottom: 0.4rem; color: var(--text-secondary);
+}
+.form-group input, .form-group select {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--transition);
+}
+[data-theme="light"] .form-group input,
+[data-theme="light"] .form-group select { background: rgba(255,255,255,0.8); }
+.form-group input:focus, .form-group select:focus {
+  outline: none; border-color: var(--gold);
+}
+.form-group input.error { border-color: #ef4444; }
+.error-msg { font-size: 0.75rem; color: #ef4444; margin-top: 0.25rem; }
+
+/* --- Features --- */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+.feature-card {
+  padding: 2rem;
+  text-align: center;
+  transition: transform var(--transition);
+}
+.feature-card:hover { transform: translateY(-6px); }
+.feature-icon {
+  width: 56px; height: 56px;
+  margin: 0 auto 1.25rem;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  background: var(--accent-gradient);
+  font-size: 1.25rem; color: #000;
+}
+.feature-card h3 { font-size: 1.15rem; margin-bottom: 0.5rem; }
+.feature-card p { font-size: 0.85rem; color: var(--text-secondary); }
+
+/* --- Testimonials --- */
+.testimonials { background: var(--bg-secondary); }
+.slider-wrapper { max-width: 700px; margin: 0 auto; }
+.testimonial-slider { position: relative; min-height: 220px; }
+.testimonial-slide {
+  position: absolute; inset: 0;
+  opacity: 0; transform: translateX(30px);
+  transition: opacity 0.5s, transform 0.5s;
+  text-align: center; padding: 1rem;
+}
+.testimonial-slide.active { opacity: 1; transform: translateX(0); position: relative; }
+.testimonial-stars { color: var(--gold); margin-bottom: 1rem; font-size: 0.9rem; }
+.testimonial-text {
+  font-family: var(--font-display);
+  font-size: 1.35rem; font-style: italic;
+  margin-bottom: 1.5rem; color: var(--text-secondary);
+}
+.testimonial-author { font-weight: 600; }
+.testimonial-role { font-size: 0.8rem; color: var(--text-muted); }
+.slider-controls {
+  display: flex; align-items: center; justify-content: center;
+  gap: 1.5rem; margin-top: 2rem;
+}
+.slider-btn {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  cursor: pointer;
+  transition: var(--transition);
+}
+.slider-btn:hover { border-color: var(--gold); color: var(--gold); }
+.slider-dots { display: flex; gap: 0.5rem; }
+.slider-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--glass-border);
+  border: none; cursor: pointer;
+  transition: var(--transition);
+}
+.slider-dot.active { background: var(--gold); width: 24px; border-radius: 99px; }
+
+/* --- Gallery (Instagram style) --- */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+.gallery-item {
+  position: relative; aspect-ratio: 1;
+  overflow: hidden; cursor: pointer;
+}
+.gallery-item img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.5s ease, filter 0.5s;
+}
+.gallery-item::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(45deg, rgba(212,175,55,0.3), rgba(139,92,246,0.3));
+  opacity: 0; transition: opacity var(--transition);
+}
+.gallery-item:hover img { transform: scale(1.1); filter: brightness(0.7); }
+.gallery-item:hover::after { opacity: 1; }
+.gallery-item .gallery-overlay {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; transition: opacity var(--transition);
+  z-index: 2; font-size: 1.5rem;
+}
+.gallery-item:hover .gallery-overlay { opacity: 1; }
+.gallery-logo {
+  position: absolute;
+  bottom: 0.5rem;
+  left: 0.5rem;
+  height: 22px;
+  width: auto;
+  z-index: 2;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.8));
+}
+
+/* --- Footer --- */
+.footer {
+  position: relative;
+  padding: 4rem 0 2rem;
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--glass-border);
+}
+.footer-glow {
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 60%; height: 1px;
+  background: var(--accent-gradient);
+  box-shadow: var(--glow-gold);
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1.5fr 1fr;
+  gap: 3rem; margin-bottom: 3rem;
+}
+.footer-brand p { color: var(--text-secondary); font-size: 0.9rem; margin: 1rem 0; max-width: 280px; }
+.social-links { display: flex; gap: 0.75rem; }
+.social-links a {
+  width: 40px; height: 40px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--glass-border);
+  transition: var(--transition);
+}
+.social-links a:hover {
+  background: var(--accent-gradient);
+  color: #000; border-color: transparent;
+  transform: translateY(-3px);
+}
+.footer-contact h4, .footer-links h4 {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 1.25rem;
+  color: var(--gold);
+}
+.footer-contact p {
+  font-size: 0.9rem; color: var(--text-secondary);
+  margin-bottom: 0.75rem;
+  display: flex; align-items: flex-start; gap: 0.75rem;
+}
+.footer-contact a:hover { color: var(--gold); }
+.footer-links ul li { margin-bottom: 0.5rem; }
+.footer-links a { font-size: 0.9rem; color: var(--text-secondary); }
+.footer-links a:hover { color: var(--gold); }
+.footer-bottom {
+  text-align: center; padding-top: 2rem;
+  border-top: 1px solid var(--glass-border);
+  font-size: 0.8rem; color: var(--text-muted);
+}
+
+/* --- Modal --- */
+.modal {
+  position: fixed; inset: 0; z-index: 2000;
+  display: flex; align-items: center; justify-content: center;
+  padding: 1rem;
+  opacity: 0; visibility: hidden;
+  transition: opacity var(--transition), visibility var(--transition);
+}
+.modal.open { opacity: 1; visibility: visible; }
+.modal-backdrop {
+  position: absolute; inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(4px);
+}
+.modal-content {
+  position: relative; z-index: 1;
+  width: min(440px, 100%);
+  padding: 2rem;
+  transform: scale(0.9) translateY(20px);
+  transition: transform var(--transition);
+}
+.modal.open .modal-content { transform: scale(1) translateY(0); }
+.modal-close {
+  position: absolute; top: 1rem; right: 1rem;
+  background: none; border: none;
+  font-size: 1.25rem; cursor: pointer;
+  color: var(--text-muted);
+  transition: color var(--transition);
+}
+.modal-close:hover { color: var(--text-primary); }
+.modal-content h3 { margin-bottom: 0.25rem; }
+#modal-car-name { color: var(--gold); margin-bottom: 1.5rem; font-size: 0.9rem; }
+
+/* --- Success Popup --- */
+.success-popup {
+  position: fixed; inset: 0; z-index: 3000;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(8px);
+  opacity: 0; visibility: hidden;
+  transition: var(--transition);
+}
+.success-popup.open { opacity: 1; visibility: visible; }
+.success-content {
+  text-align: center; padding: 3rem 2.5rem;
+  max-width: 400px;
+  transform: scale(0.8);
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.success-popup.open .success-content { transform: scale(1); }
+.success-icon {
+  width: 72px; height: 72px;
+  margin: 0 auto 1.5rem;
+  border-radius: 50%;
+  background: var(--accent-gradient);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2rem; color: #000;
+  animation: successPop 0.6s ease 0.2s backwards;
+}
+.success-content h3 { font-size: 1.75rem; margin-bottom: 0.5rem; }
+.success-content p { color: var(--text-secondary); margin-bottom: 1.5rem; }
+
+/* --- WhatsApp Float --- */
+.whatsapp-float {
+  position: fixed; bottom: 2rem; right: 2rem; z-index: 900;
+  width: 56px; height: 56px;
+  background: #25d366;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.75rem; color: #fff;
+  box-shadow: 0 4px 20px rgba(37, 211, 102, 0.5);
+  transition: transform var(--transition), box-shadow var(--transition);
+  animation: whatsappPulse 2s ease infinite;
+}
+.whatsapp-float:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 30px rgba(37, 211, 102, 0.6);
+}
+
+/* --- Scroll Reveal --- */
+.reveal {
+  opacity: 0; transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* --- Animations --- */
+@keyframes loadBar { to { width: 100%; } }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
+@keyframes heroZoom { from { transform: scale(1.05); } to { transform: scale(1.12); } }
+@keyframes bounce { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(8px); } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes livePulse { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.3); } }
+@keyframes whatsappPulse { 0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.5); } 50% { box-shadow: 0 4px 30px rgba(37,211,102,0.8), 0 0 0 8px rgba(37,211,102,0.15); } }
+@keyframes successPop { from { transform: scale(0); } to { transform: scale(1); } }
+
+/* --- Responsive --- */
+@media (max-width: 992px) {
+  .booking-wrapper { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 768px) {
+  .nav-links {
+    position: fixed; top: var(--nav-height); left: 0; right: 0;
+    flex-direction: column; align-items: center;
+    padding: 2rem; gap: 1.5rem;
+    background: rgba(5, 5, 5, 0.98);
+    backdrop-filter: blur(16px);
+    transform: translateY(-120%);
+    opacity: 0; visibility: hidden;
+    transition: var(--transition);
+  }
+  [data-theme="light"] .nav-links { background: rgba(248,247,244,0.98); }
+  .nav-links.open { transform: translateY(0); opacity: 1; visibility: visible; }
+  .hamburger { display: flex; }
+  .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+  .hamburger.active span:nth-child(2) { opacity: 0; }
+  .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+  .nav-actions .btn-sm { display: none; }
+  .form-row { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr; }
+  .hero-stats { gap: 1.5rem; }
+}
+@media (max-width: 480px) {
+  .cars-grid { grid-template-columns: 1fr; }
+  .filter-bar { gap: 0.5rem; }
+  .filter-btn { padding: 0.5rem 1rem; font-size: 0.8rem; }
+}
+
+</style>
+</head>
+<body>
+  <!-- Page Loader -->
+  <div id="page-loader" class="page-loader" aria-hidden="true">
+    <div class="loader-inner">
+      <div class="loader-logo">JOY</div>
+      <div class="loader-bar"><div class="loader-progress"></div></div>
+    </div>
+  </div>
+
+  <!-- Sticky Navbar -->
+  <header class="navbar" id="navbar">
+    <nav class="nav-container">
+      <a href="#hero" class="logo">
+        <span class="logo-joy">JOY</span>
+        <span class="logo-sub">RENT A CAR</span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#fleet">Fleet</a></li>
+        <li><a href="#booking">Book</a></li>
+        <li><a href="#why-us">Why Us</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+          <i class="fas fa-moon"></i>
+        </button>
+        <a href="#booking" class="btn btn-primary btn-sm">Book Now</a>
+        <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-glow hero-glow-1"></div>
+    <div class="hero-glow hero-glow-2"></div>
+    <div class="hero-content container">
+      <div class="hero-badge reveal">@Skopje International Airport</div>
+      <h1 class="hero-title reveal">Enjoy Your Ride!</h1>
+      <p class="hero-subtitle reveal">Premium Car Rental at Skopje International Airport</p>
+      <p class="hero-contact reveal">
+        Book a car now at
+        <a href="tel:+38970778000">+389 70 778 000</a>
+        <span class="hero-contact-sep">/</span>
+        <a href="tel:+38972220228">+389 72 220 228</a>
+      </p>
+      <div class="hero-cta reveal">
+        <a href="#booking" class="btn btn-primary btn-glow">Book Now</a>
+        <a href="#fleet" class="btn btn-outline">Browse Cars</a>
+      </div>
+      <div class="hero-stats reveal">
+        <div class="stat-item">
+          <span class="stat-number" data-target="10">0</span><span class="stat-suffix">+</span>
+          <span class="stat-label">Fleet Vehicles</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="12000">0</span><span class="stat-suffix">+</span>
+          <span class="stat-label">Happy Clients</span>
+        </div>
+        <div class="stat-item live-counter">
+          <span class="stat-number" id="cars-today" data-target="9">0</span>
+          <span class="stat-label">Cars Available Today</span>
+        </div>
+      </div>
+    </div>
+    <a href="#fleet" class="scroll-indicator" aria-label="Scroll down"><i class="fas fa-chevron-down"></i></a>
+  </section>
+
+  <!-- Fleet / Car Availability -->
+  <section class="section fleet" id="fleet">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Our Fleet</span>
+        <h2>Our Vehicles</h2>
+        <p>Reliable Skoda, Opel, VW and more — great cars at honest daily rates.</p>
+      </div>
+      <div class="filter-bar reveal" id="filter-bar">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="suv">SUV</button>
+        <button class="filter-btn" data-filter="sedan">Sedan</button>
+        <button class="filter-btn" data-filter="luxury">Comfort</button>
+        <button class="filter-btn" data-filter="economy">Economy</button>
+      </div>
+      <div class="cars-grid" id="cars-grid"></div>
+    </div>
+  </section>
+
+  <!-- Booking Form -->
+  <section class="section booking" id="booking">
+    <div class="container">
+      <div class="booking-wrapper glass-card reveal">
+        <div class="booking-info">
+          <span class="section-tag">Reserve</span>
+          <h2>Book Your Ride</h2>
+          <p>Fast, seamless booking with airport pickup and 24/7 support.</p>
+          <div class="booking-summary glass-inner" id="booking-summary">
+            <h4>Booking Summary</h4>
+            <p class="summary-empty">Fill in the form to see your summary.</p>
+          </div>
+        </div>
+        <form class="booking-form" id="booking-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="pickup-location">Pickup Location</label>
+              <input type="text" id="pickup-location" name="pickupLocation" value="Skopje International Airport, Skopje, North Macedonia 1000" required>
+            </div>
+            <div class="form-group">
+              <label for="return-location">Return Location</label>
+              <input type="text" id="return-location" name="returnLocation" value="Skopje International Airport, Skopje, North Macedonia 1000" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="pickup-date">Pickup Date</label>
+              <input type="date" id="pickup-date" name="pickupDate" required>
+            </div>
+            <div class="form-group">
+              <label for="return-date">Return Date</label>
+              <input type="date" id="return-date" name="returnDate" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="car-select">Select Car</label>
+            <select id="car-select" name="carSelect" required>
+              <option value="">Choose a vehicle...</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="full-name">Full Name</label>
+              <input type="text" id="full-name" name="fullName" placeholder="John Doe" required>
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" placeholder="+389 70 778 000" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@email.com" required>
+          </div>
+          <button type="submit" class="btn btn-primary btn-glow btn-full">Submit Booking</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="section why-us" id="why-us">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Excellence</span>
+        <h2>Why Choose JOY</h2>
+        <p>Experience the difference of true premium service.</p>
+      </div>
+      <div class="features-grid">
+        <article class="feature-card glass-card reveal">
+          <div class="feature-icon"><i class="fas fa-plane-arrival"></i></div>
+          <h3>Airport Delivery</h3>
+          <p>Meet & greet at Skopje International Airport - your car ready when you land.</p>
+        </article>
+        <article class="feature-card glass-card reveal">
+          <div class="feature-icon"><i class="fas fa-headset"></i></div>
+          <h3>24/7 Support</h3>
+          <p>Round-the-clock assistance for peace of mind on every journey.</p>
+        </article>
+        <article class="feature-card glass-card reveal">
+          <div class="feature-icon"><i class="fas fa-tags"></i></div>
+          <h3>Best Prices</h3>
+          <p>Competitive rates without compromising on quality or service.</p>
+        </article>
+        <article class="feature-card glass-card reveal">
+          <div class="feature-icon"><i class="fas fa-gem"></i></div>
+          <h3>Quality Vehicles</h3>
+          <p>Well-maintained Skoda, Opel, VW and family-friendly cars for every trip.</p>
+        </article>
+        <article class="feature-card glass-card reveal">
+          <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+          <h3>Fast Booking</h3>
+          <p>Reserve in minutes - online, by phone, or via WhatsApp.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section testimonials" id="testimonials">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Reviews</span>
+        <h2>What Our Clients Say</h2>
+      </div>
+      <div class="slider-wrapper reveal">
+        <div class="testimonial-slider" id="testimonial-slider"></div>
+        <div class="slider-controls">
+          <button class="slider-btn" id="prev-slide" aria-label="Previous"><i class="fas fa-arrow-left"></i></button>
+          <div class="slider-dots" id="slider-dots"></div>
+          <button class="slider-btn" id="next-slide" aria-label="Next"><i class="fas fa-arrow-right"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="section gallery" id="gallery">
+    <div class="container">
+      <div class="section-header reveal">
+        <a href="https://www.instagram.com/jooyrentacar/" target="_blank" rel="noopener" class="section-tag section-tag-link">@jooyrentacar</a>
+        <h2>Our Gallery</h2>
+      </div>
+      <div class="gallery-grid" id="gallery-grid"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer" id="contact">
+    <div class="footer-glow"></div>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#hero" class="logo">
+            <span class="logo-joy">JOY</span>
+            <span class="logo-sub">RENT A CAR</span>
+          </a>
+          <p>Premium luxury & airport car rental in Skopje, North Macedonia.</p>
+          <div class="social-links">
+            <a href="https://www.instagram.com/jooyrentacar/" target="_blank" rel="noopener" aria-label="Instagram @jooyrentacar"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+        <div class="footer-contact">
+          <h4>Contact</h4>
+          <p><i class="fas fa-map-marker-alt"></i> <a href="https://maps.google.com/?q=Skopje+International+Airport" target="_blank" rel="noopener">Skopje International Airport, Skopje, North Macedonia 1000</a></p>
+          <p><i class="fas fa-phone"></i> <a href="tel:+38970778000">+389 70 778 000</a></p>
+          <p><i class="fas fa-phone"></i> <a href="tel:+38972220228">+389 72 220 228</a></p>
+          <p><i class="fab fa-instagram"></i> <a href="https://www.instagram.com/jooyrentacar/" target="_blank" rel="noopener">@jooyrentacar</a></p>
+        </div>
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#fleet">Fleet</a></li>
+            <li><a href="#booking">Book Now</a></li>
+            <li><a href="#why-us">Why Us</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 JOY RENT A CAR. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Booking Modal -->
+  <div class="modal" id="booking-modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-content glass-card">
+      <button class="modal-close" data-close-modal aria-label="Close"><i class="fas fa-times"></i></button>
+      <h3>Quick Book</h3>
+      <p id="modal-car-name"></p>
+      <form id="modal-form" class="booking-form compact">
+        <div class="form-group">
+          <label>Pickup Date</label>
+          <input type="date" id="modal-pickup" required>
+        </div>
+        <div class="form-group">
+          <label>Return Date</label>
+          <input type="date" id="modal-return" required>
+        </div>
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="modal-name" required>
+        </div>
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="tel" id="modal-phone" placeholder="+389 70 778 000" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-glow btn-full">Confirm Booking</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Success Popup -->
+  <div class="success-popup" id="success-popup" aria-hidden="true">
+    <div class="success-content glass-card">
+      <div class="success-icon"><i class="fas fa-check"></i></div>
+      <h3>Booking Confirmed!</h3>
+      <p id="success-message">Thank you for choosing JOY RENT A CAR.</p>
+      <button class="btn btn-primary" id="success-close">Done</button>
+    </div>
+  </div>
+
+  <!-- WhatsApp Float -->
+  <a href="https://wa.me/38970778000" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp +389 70 778 000">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <script>
+/**
+ * JOY RENT A CAR - Main JavaScript
+ * Premium car rental website functionality
+ */
+
+/* --- Brand logo on fleet photos --- */
+const JOY_LOGO = 'assets/images/logo.svg';
+
+/** Wikimedia Commons — real photos matched to each model */
+function wikiCarImage(fileName) {
+  return `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(fileName)}?width=800`;
+}
+
+const CARS_DATA = [
+  {
+    id: 1,
+    name: 'Skoda Fabia',
+    category: 'economy',
+    transmission: 'Manual',
+    fuel: 'Petrol',
+    seats: 5,
+    price: 22,
+    available: true,
+    image: wikiCarImage('2018 Skoda Fabia (NJ MY18.5) 81TSI hatchback (2018-10-01) 01.jpg')
+  },
+  {
+    id: 2,
+    name: 'Opel Corsa',
+    category: 'economy',
+    transmission: 'Manual',
+    fuel: 'Petrol',
+    seats: 5,
+    price: 20,
+    available: true,
+    image: wikiCarImage('Opel Corsa F (2019 - 2022) (52052976136).jpg')
+  },
+  {
+    id: 3,
+    name: 'Skoda Octavia',
+    category: 'sedan',
+    transmission: 'Automatic',
+    fuel: 'Diesel',
+    seats: 5,
+    price: 32,
+    available: true,
+    image: wikiCarImage('2020 Skoda Octavia SE L First Edition TDi Estate 2.0 Front.jpg')
+  },
+  {
+    id: 4,
+    name: 'Opel Astra',
+    category: 'sedan',
+    transmission: 'Automatic',
+    fuel: 'Diesel',
+    seats: 5,
+    price: 30,
+    available: true,
+    image: wikiCarImage('Opel Astra L Sports Tourer Leonberg 2022 1X7A0421.jpg')
+  },
+  {
+    id: 5,
+    name: 'Volkswagen Polo',
+    category: 'economy',
+    transmission: 'Manual',
+    fuel: 'Petrol',
+    seats: 5,
+    price: 25,
+    available: true,
+    image: wikiCarImage('2018 Volkswagen Polo 1.6 MSi Trendline (Brazil, front).jpg')
+  },
+  {
+    id: 6,
+    name: 'Opel Mokka',
+    category: 'suv',
+    transmission: 'Automatic',
+    fuel: 'Petrol',
+    seats: 5,
+    price: 38,
+    available: false,
+    image: wikiCarImage('2021 Opel Mokka-e front view.jpg')
+  },
+  {
+    id: 7,
+    name: 'Renault Clio',
+    category: 'economy',
+    transmission: 'Manual',
+    fuel: 'Petrol',
+    seats: 5,
+    price: 23,
+    available: true,
+    image: wikiCarImage('2019 Renault Clio Iconic Front.jpg')
+  },
+  {
+    id: 8,
+    name: 'Dacia Duster',
+    category: 'suv',
+    transmission: 'Manual',
+    fuel: 'Diesel',
+    seats: 5,
+    price: 35,
+    available: true,
+    image: wikiCarImage('2024 Dacia Duster front.jpg')
+  },
+  {
+    id: 9,
+    name: 'Skoda Superb',
+    category: 'luxury',
+    transmission: 'Automatic',
+    fuel: 'Diesel',
+    seats: 5,
+    price: 45,
+    available: true,
+    image: wikiCarImage('2022 Skoda Superb SE L 2.0 TDI (Front).jpg')
+  },
+  {
+    id: 10,
+    name: 'Ford Focus',
+    category: 'sedan',
+    transmission: 'Manual',
+    fuel: 'Petrol',
+    seats: 5,
+    price: 28,
+    available: true,
+    image: wikiCarImage('Ford Focus 1.0 EcoBoost (2019) (52100795117).jpg')
+  }
+];
+
+const TESTIMONIALS = [
+  {
+    text: 'Exceptional service from start to finish. Our Skoda Octavia was clean and waiting at the airport when we landed.',
+    author: 'Marco Bianchi',
+    role: 'Business Traveler, Italy',
+    rating: 5
+  },
+  {
+    text: 'Best car rental experience in the Balkans. Professional team, fair prices, and a stunning fleet.',
+    author: 'Sarah Mitchell',
+    role: 'Tourist, United Kingdom',
+    rating: 5
+  },
+  {
+    text: 'Booked via WhatsApp in minutes. The Dacia Duster was perfect for our family trip around North Macedonia.',
+    author: 'Nikola PetroviÄ‡',
+    role: 'Local Client, Serbia',
+    rating: 5
+  },
+  {
+    text: '24/7 support saved our trip when we needed a late return. Truly premium service.',
+    author: 'Elena Kostova',
+    role: 'Airport Traveler, Bulgaria',
+    rating: 5
+  }
+];
+
+/* Gallery uses the same fleet photos */
+const GALLERY_IMAGES = CARS_DATA.map(c => c.image.replace('width=800', 'width=600'));
+
+/* --- State --- */
+let currentFilter = 'all';
+let currentSlide = 0;
+let selectedModalCar = null;
+let slideInterval = null;
+
+/* --- DOM Ready --- */
+document.addEventListener('DOMContentLoaded', init);
+
+function init() {
+  hideLoader();
+  initNavbar();
+  initTheme();
+  initMobileMenu();
+  renderCars(CARS_DATA);
+  populateCarSelect();
+  initFilters();
+  initBookingForm();
+  initModal();
+  initTestimonials();
+  initGallery();
+  initScrollReveal();
+  initCounters();
+  initLiveCarsCounter();
+  setMinDates();
+}
+
+/* --- Page Loader --- */
+function hideLoader() {
+  const loader = document.getElementById('page-loader');
+  setTimeout(() => loader?.classList.add('hidden'), 2000);
+}
+
+/* --- Navbar --- */
+function initNavbar() {
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar?.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      document.getElementById('nav-links')?.classList.remove('open');
+      document.getElementById('hamburger')?.classList.remove('active');
+    });
+  });
+}
+
+/* --- Theme Toggle --- */
+function initTheme() {
+  const toggle = document.getElementById('theme-toggle');
+  const html = document.documentElement;
+  const saved = localStorage.getItem('joy-theme') || 'dark';
+  html.setAttribute('data-theme', saved);
+  updateThemeIcon(saved);
+
+  toggle?.addEventListener('click', () => {
+    const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    localStorage.setItem('joy-theme', next);
+    updateThemeIcon(next);
+  });
+}
+
+function updateThemeIcon(theme) {
+  const icon = document.querySelector('#theme-toggle i');
+  if (icon) {
+    icon.className = theme === 'dark' ? 'fas fa-moon' : 'fas fa-sun';
+  }
+}
+
+/* --- Mobile Menu --- */
+function initMobileMenu() {
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('nav-links');
+
+  hamburger?.addEventListener('click', () => {
+    hamburger.classList.toggle('active');
+    navLinks?.classList.toggle('open');
+    const expanded = hamburger.classList.contains('active');
+    hamburger.setAttribute('aria-expanded', expanded);
+  });
+}
+
+/* --- Render Cars --- */
+function renderCars(cars) {
+  const grid = document.getElementById('cars-grid');
+  if (!grid) return;
+
+  if (cars.length === 0) {
+    grid.innerHTML = '<p style="text-align:center;color:var(--text-muted);grid-column:1/-1;">No vehicles match this filter.</p>';
+    return;
+  }
+
+  grid.innerHTML = cars.map((car, i) => `
+    <article class="car-card ${car.available ? '' : 'unavailable'}" style="animation-delay:${i * 0.08}s" data-id="${car.id}">
+      <div class="car-image-wrap">
+        <img class="car-photo" src="${car.image}" alt="${car.name}" loading="lazy">
+        <img class="car-card-logo" src="${JOY_LOGO}" alt="" width="120" height="29">
+        <span class="car-badge ${car.available ? 'available' : 'unavailable'}">
+          ${car.available ? 'Available' : 'Booked'}
+        </span>
+      </div>
+      <div class="car-body">
+        <h3 class="car-name">${car.name}</h3>
+        <div class="car-specs">
+          <span><i class="fas fa-cog"></i> ${car.transmission}</span>
+          <span><i class="fas fa-gas-pump"></i> ${car.fuel}</span>
+          <span><i class="fas fa-users"></i> ${car.seats} Seats</span>
+        </div>
+        <div class="car-footer">
+          <div class="car-price">EUR ${car.price}<small>/day</small></div>
+          <button class="btn btn-primary" data-book-car="${car.id}" ${!car.available ? 'disabled' : ''}>
+            Book Now
+          </button>
+        </div>
+      </div>
+    </article>
+  `).join('');
+
+  grid.querySelectorAll('[data-book-car]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = parseInt(btn.dataset.bookCar, 10);
+      openBookingModal(id);
+    });
+  });
+}
+
+/* --- Car Filters --- */
+function initFilters() {
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentFilter = btn.dataset.filter;
+      const filtered = currentFilter === 'all'
+        ? CARS_DATA
+        : CARS_DATA.filter(c => c.category === currentFilter);
+      renderCars(filtered);
+    });
+  });
+}
+
+/* --- Car Select Dropdown --- */
+function populateCarSelect() {
+  const select = document.getElementById('car-select');
+  if (!select) return;
+
+  CARS_DATA.filter(c => c.available).forEach(car => {
+    const opt = document.createElement('option');
+    opt.value = car.id;
+    opt.textContent = `${car.name} - EUR ${car.price}/day`;
+    select.appendChild(opt);
+  });
+
+  select.addEventListener('change', updateBookingSummary);
+}
+
+/* --- Booking Form & Validation --- */
+function initBookingForm() {
+  const form = document.getElementById('booking-form');
+  const fields = ['pickup-location', 'return-location', 'pickup-date', 'return-date', 'car-select', 'full-name', 'phone', 'email'];
+
+  fields.forEach(id => {
+    document.getElementById(id)?.addEventListener('input', updateBookingSummary);
+    document.getElementById(id)?.addEventListener('change', updateBookingSummary);
+  });
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!validateForm(form)) return;
+
+    const car = CARS_DATA.find(c => c.id === parseInt(form.carSelect.value, 10));
+    const days = getRentalDays(form.pickupDate.value, form.returnDate.value);
+    showSuccessPopup(
+      `Your ${car?.name || 'vehicle'} is reserved for ${days} day(s). We'll contact you shortly at ${form.email.value}.`
+    );
+    form.reset();
+    document.getElementById('pickup-location').value = 'Skopje International Airport, Skopje, North Macedonia 1000';
+    document.getElementById('return-location').value = 'Skopje International Airport, Skopje, North Macedonia 1000';
+    updateBookingSummary();
+  });
+}
+
+function validateForm(form) {
+  let valid = true;
+  const rules = {
+    pickupLocation: { required: true, min: 3 },
+    returnLocation: { required: true, min: 3 },
+    pickupDate: { required: true, type: 'date' },
+    returnDate: { required: true, type: 'date', after: 'pickupDate' },
+    carSelect: { required: true },
+    fullName: { required: true, min: 2 },
+    phone: { required: true, pattern: /^[\d\s+()-]{8,}$/ },
+    email: { required: true, type: 'email' }
+  };
+
+  clearErrors(form);
+
+  for (const [name, rule] of Object.entries(rules)) {
+    const input = form.elements[name];
+    if (!input) continue;
+    const value = input.value.trim();
+    let error = '';
+
+    if (rule.required && !value) error = 'This field is required.';
+    else if (rule.min && value.length < rule.min) error = `Minimum ${rule.min} characters.`;
+    else if (rule.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) error = 'Enter a valid email.';
+    else if (rule.pattern && !rule.pattern.test(value)) error = 'Enter a valid phone number.';
+    else if (rule.type === 'date' && value) {
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      if (new Date(value) < today) error = 'Date cannot be in the past.';
+    }
+    else if (rule.after && form.elements[rule.after]?.value) {
+      if (new Date(value) <= new Date(form.elements[rule.after].value)) {
+        error = 'Return date must be after pickup date.';
+      }
+    }
+
+    if (error) {
+      valid = false;
+      showFieldError(input, error);
+    }
+  }
+
+  return valid;
+}
+
+function showFieldError(input, msg) {
+  input.classList.add('error');
+  const err = document.createElement('span');
+  err.className = 'error-msg';
+  err.textContent = msg;
+  input.parentElement?.appendChild(err);
+}
+
+function clearErrors(form) {
+  form.querySelectorAll('.error').forEach(el => el.classList.remove('error'));
+  form.querySelectorAll('.error-msg').forEach(el => el.remove());
+}
+
+/* --- Dynamic Booking Summary --- */
+function updateBookingSummary() {
+  const summary = document.getElementById('booking-summary');
+  if (!summary) return;
+
+  const pickup = document.getElementById('pickup-location')?.value;
+  const ret = document.getElementById('return-location')?.value;
+  const pickupDate = document.getElementById('pickup-date')?.value;
+  const returnDate = document.getElementById('return-date')?.value;
+  const carId = document.getElementById('car-select')?.value;
+  const name = document.getElementById('full-name')?.value;
+
+  if (!pickupDate || !returnDate || !carId) {
+    summary.innerHTML = '<h4>Booking Summary</h4><p class="summary-empty">Fill in the form to see your summary.</p>';
+    return;
+  }
+
+  const car = CARS_DATA.find(c => c.id === parseInt(carId, 10));
+  const days = getRentalDays(pickupDate, returnDate);
+  const total = car ? car.price * days : 0;
+
+  summary.innerHTML = `
+    <h4>Booking Summary</h4>
+    <div class="summary-row"><span>Vehicle</span><span>${car?.name || '-'}</span></div>
+    <div class="summary-row"><span>Pickup</span><span>${pickup || '-'}</span></div>
+    <div class="summary-row"><span>Return</span><span>${ret || '-'}</span></div>
+    <div class="summary-row"><span>Dates</span><span>${formatDate(pickupDate)} â†’ ${formatDate(returnDate)}</span></div>
+    <div class="summary-row"><span>Duration</span><span>${days} day(s)</span></div>
+    ${name ? `<div class="summary-row"><span>Guest</span><span>${name}</span></div>` : ''}
+    <div class="summary-row summary-total"><span>Estimated Total</span><span>EUR ${total}</span></div>
+  `;
+}
+
+function getRentalDays(start, end) {
+  const diff = new Date(end) - new Date(start);
+  const days = Math.ceil(diff / (1000 * 60 * 60 * 24));
+  return days > 0 ? days : 1;
+}
+
+function formatDate(str) {
+  return new Date(str).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+}
+
+function setMinDates() {
+  const today = new Date().toISOString().split('T')[0];
+  ['pickup-date', 'return-date', 'modal-pickup', 'modal-return'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.min = today;
+  });
+}
+
+/* --- Booking Modal --- */
+function initModal() {
+  document.querySelectorAll('[data-close-modal]').forEach(el => {
+    el.addEventListener('click', closeBookingModal);
+  });
+
+  document.getElementById('modal-form')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('modal-name');
+    const phone = document.getElementById('modal-phone');
+    const pickup = document.getElementById('modal-pickup');
+    const ret = document.getElementById('modal-return');
+
+    if (!name?.value.trim() || !phone?.value.trim() || !pickup?.value || !ret?.value) {
+      alert('Please fill in all fields.');
+      return;
+    }
+    if (new Date(ret.value) <= new Date(pickup.value)) {
+      alert('Return date must be after pickup date.');
+      return;
+    }
+
+    const car = CARS_DATA.find(c => c.id === selectedModalCar);
+    const days = getRentalDays(pickup.value, ret.value);
+    closeBookingModal();
+    showSuccessPopup(
+      `Your ${car?.name} is reserved for ${days} day(s). We'll call you at ${phone.value} to confirm.`
+    );
+    e.target.reset();
+  });
+
+  document.getElementById('success-close')?.addEventListener('click', () => {
+    document.getElementById('success-popup')?.classList.remove('open');
+  });
+}
+
+function openBookingModal(carId) {
+  selectedModalCar = carId;
+  const car = CARS_DATA.find(c => c.id === carId);
+  document.getElementById('modal-car-name').textContent = car ? `${car.name} - EUR ${car.price}/day` : '';
+  document.getElementById('booking-modal')?.classList.add('open');
+  document.body.style.overflow = 'hidden';
+
+  const select = document.getElementById('car-select');
+  if (select) select.value = carId;
+  updateBookingSummary();
+}
+
+function closeBookingModal() {
+  document.getElementById('booking-modal')?.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+/* --- Success Popup --- */
+function showSuccessPopup(message) {
+  const popup = document.getElementById('success-popup');
+  const msgEl = document.getElementById('success-message');
+  if (msgEl) msgEl.textContent = message;
+  popup?.classList.add('open');
+}
+
+/* --- Testimonials Slider --- */
+function initTestimonials() {
+  const slider = document.getElementById('testimonial-slider');
+  const dotsContainer = document.getElementById('slider-dots');
+  if (!slider) return;
+
+  slider.innerHTML = TESTIMONIALS.map((t, i) => `
+    <div class="testimonial-slide ${i === 0 ? 'active' : ''}" data-index="${i}">
+      <div class="testimonial-stars">${'â˜…'.repeat(t.rating)}</div>
+      <p class="testimonial-text">"${t.text}"</p>
+      <p class="testimonial-author">${t.author}</p>
+      <p class="testimonial-role">${t.role}</p>
+    </div>
+  `).join('');
+
+  dotsContainer.innerHTML = TESTIMONIALS.map((_, i) =>
+    `<button class="slider-dot ${i === 0 ? 'active' : ''}" data-slide="${i}" aria-label="Slide ${i + 1}"></button>`
+  ).join('');
+
+  document.getElementById('prev-slide')?.addEventListener('click', () => goToSlide(currentSlide - 1));
+  document.getElementById('next-slide')?.addEventListener('click', () => goToSlide(currentSlide + 1));
+  dotsContainer.querySelectorAll('.slider-dot').forEach(dot => {
+    dot.addEventListener('click', () => goToSlide(parseInt(dot.dataset.slide, 10)));
+  });
+
+  slideInterval = setInterval(() => goToSlide(currentSlide + 1), 6000);
+  slider.addEventListener('mouseenter', () => clearInterval(slideInterval));
+  slider.addEventListener('mouseleave', () => {
+    slideInterval = setInterval(() => goToSlide(currentSlide + 1), 6000);
+  });
+}
+
+function goToSlide(index) {
+  const slides = document.querySelectorAll('.testimonial-slide');
+  const dots = document.querySelectorAll('.slider-dot');
+  if (!slides.length) return;
+
+  currentSlide = ((index % slides.length) + slides.length) % slides.length;
+
+  slides.forEach((s, i) => s.classList.toggle('active', i === currentSlide));
+  dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+}
+
+/* --- Gallery --- */
+function initGallery() {
+  const grid = document.getElementById('gallery-grid');
+  if (!grid) return;
+
+  grid.innerHTML = CARS_DATA.map((car) => `
+    <a class="gallery-item" href="https://www.instagram.com/jooyrentacar/" target="_blank" rel="noopener" aria-label="View ${car.name} on Instagram">
+      <img src="${car.image.replace('width=800', 'width=600')}" alt="${car.name}" loading="lazy">
+      <img class="gallery-logo" src="${JOY_LOGO}" alt="" width="90" height="22">
+      <div class="gallery-overlay"><i class="fab fa-instagram"></i></div>
+    </a>
+  `).join('');
+}
+
+/* --- Scroll Reveal --- */
+function initScrollReveal() {
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  reveals.forEach(el => observer.observe(el));
+}
+
+/* --- Animated Counters --- */
+function initCounters() {
+  const counters = document.querySelectorAll('.stat-number[data-target]');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        animateCounter(entry.target);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  counters.forEach(c => {
+    if (c.id !== 'cars-today') observer.observe(c);
+  });
+}
+
+function animateCounter(el) {
+  const target = parseInt(el.dataset.target, 10);
+  const duration = 2000;
+  const start = performance.now();
+
+  function update(now) {
+    const progress = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.floor(eased * target).toLocaleString();
+    if (progress < 1) requestAnimationFrame(update);
+    else el.textContent = target.toLocaleString();
+  }
+  requestAnimationFrame(update);
+}
+
+/* --- Live Cars Available Counter --- */
+function initLiveCarsCounter() {
+  const el = document.getElementById('cars-today');
+  if (!el) return;
+
+  const available = CARS_DATA.filter(c => c.available).length;
+  el.dataset.target = available;
+
+  setInterval(() => {
+    const fluctuation = Math.random() > 0.7 ? (Math.random() > 0.5 ? 1 : -1) : 0;
+    const count = Math.max(1, available + fluctuation);
+    el.textContent = count;
+    el.style.transform = 'scale(1.1)';
+    setTimeout(() => { el.style.transform = ''; }, 200);
+  }, 8000);
+
+  const observer = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting) {
+      animateCounter(el);
+      observer.disconnect();
+    }
+  }, { threshold: 0.5 });
+  observer.observe(el);
+}
+
+</script>
+</body>
+</html>
+
